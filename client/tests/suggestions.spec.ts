@@ -100,24 +100,34 @@ test.describe('Setup diagnosis submission', () => {
     const title = dialog.getByRole('heading', {
       name: 'Please add at least one handling characteristic',
     });
+    const ok = dialog.getByRole('button', { name: 'Ok' });
 
     const dialogBox = await dialog.boundingBox();
     const closeBox = await close.boundingBox();
     const titleBox = await title.boundingBox();
+    const okBox = await ok.boundingBox();
 
     expect(dialogBox).not.toBeNull();
     expect(closeBox).not.toBeNull();
     expect(titleBox).not.toBeNull();
+    expect(okBox).not.toBeNull();
+
+    const dialogCenter = dialogBox!.x + dialogBox!.width / 2;
+    const closeFromTop = closeBox!.y - dialogBox!.y;
+    const closeFromRight = dialogBox!.x + dialogBox!.width - (closeBox!.x + closeBox!.width);
+
+    expect(closeFromTop).toBeLessThan(16);
+    expect(closeFromRight).toBeLessThan(16);
+    expect(closeBox!.x).toBeGreaterThan(dialogCenter);
 
     expect(closeBox!.y + closeBox!.height).toBeLessThanOrEqual(titleBox!.y);
 
-    const dialogCenter = dialogBox!.x + dialogBox!.width / 2;
-    const closeFromRight = dialogBox!.x + dialogBox!.width - (closeBox!.x + closeBox!.width);
-    expect(closeBox!.x).toBeGreaterThan(dialogCenter);
-    expect(closeFromRight).toBeLessThan(40);
-
     const titleCenter = titleBox!.x + titleBox!.width / 2;
     expect(Math.abs(titleCenter - dialogCenter)).toBeLessThan(8);
+
+    const okCenter = okBox!.x + okBox!.width / 2;
+    expect(Math.abs(okCenter - dialogCenter)).toBeLessThan(8);
+    expect(okBox!.width).toBeGreaterThanOrEqual(160);
   });
 
   test('closes the handling characteristic dialog when Ok is clicked', async ({ page }) => {

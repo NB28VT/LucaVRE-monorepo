@@ -55,7 +55,7 @@ function HandlingCharacteristicModal({
             Handling Characteristic
           </h3>
           <button type="button" className="modal-close" aria-label="Close" onClick={onClose}>
-            &times;
+            <span aria-hidden="true">&times;</span>
           </button>
         </div>
 

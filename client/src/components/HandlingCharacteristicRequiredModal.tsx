@@ -19,11 +19,11 @@ function HandlingCharacteristicRequiredModal({
             Please add at least one handling characteristic
           </h3>
           <button type="button" className="modal-close" aria-label="Close" onClick={onClose}>
-            &times;
+            <span aria-hidden="true">&times;</span>
           </button>
         </div>
 
-        <div className="modal-actions">
+        <div className="modal-actions modal-actions-centered">
           <button type="button" className="submit-button" onClick={onClose}>
             Ok
           </button>

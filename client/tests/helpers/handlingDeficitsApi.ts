@@ -20,7 +20,7 @@ export async function mockHandlingDeficitsList(
     `**/api/v1/working_sessions/${workingSessionId}/handling_deficits`,
     async (route) => {
       if (route.request().method() !== 'GET') {
-        await route.continue();
+        await route.fallback();
         return;
       }
       await route.fulfill({
@@ -41,7 +41,7 @@ export async function mockCreateHandlingDeficitSuccess(
     `**/api/v1/working_sessions/${workingSessionId}/handling_deficits`,
     async (route) => {
       if (route.request().method() !== 'POST') {
-        await route.continue();
+        await route.fallback();
         return;
       }
 
@@ -80,7 +80,7 @@ export async function mockCreateHandlingDeficitError(
     `**/api/v1/working_sessions/${workingSessionId}/handling_deficits`,
     async (route) => {
       if (route.request().method() !== 'POST') {
-        await route.continue();
+        await route.fallback();
         return;
       }
       await route.fulfill({

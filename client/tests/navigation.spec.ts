@@ -3,12 +3,14 @@ import { mockCreateWorkingSessionSuccess } from './helpers/workingSessionApi';
 import { mockVehicleOptions } from './helpers/vehicleOptionsApi';
 import { mockHandlingDeficitsList, mockCreateHandlingDeficitSuccess } from './helpers/handlingDeficitsApi';
 import { addHandlingCharacteristic } from './helpers/handlingCharacteristics';
+import { mockCreateDiagnosticSuccess } from './helpers/diagnosticApi';
 
 test.describe('Page navigation', () => {
   test.beforeEach(async ({ page }) => {
     await mockVehicleOptions(page);
     await mockHandlingDeficitsList(page, 1, []);
     await mockCreateHandlingDeficitSuccess(page, 1);
+    await mockCreateDiagnosticSuccess(page);
 
     await page.goto('http://localhost:5173');
   });
@@ -100,6 +102,7 @@ test.describe('Page navigation', () => {
     await page.getByLabel('Track').selectOption({ label: 'Spa-Francorchamps' });
     await page.getByRole('button', { name: 'Submit' }).click();
     await expect(page.getByRole('region', { name: 'Current Session' })).toBeVisible();
+    await addHandlingCharacteristic(page, 'Oversteer');
     await page.getByRole('button', { name: 'Diagnose' }).click();
 
     await expect(page.getByRole('region', { name: 'Suggested Setup Changes' })).toBeVisible();
@@ -114,6 +117,7 @@ test.describe('Page navigation', () => {
     await page.getByLabel('Track').selectOption({ label: 'Spa-Francorchamps' });
     await page.getByRole('button', { name: 'Submit' }).click();
     await expect(page.getByRole('region', { name: 'Current Session' })).toBeVisible();
+    await addHandlingCharacteristic(page, 'Oversteer');
     await page.getByRole('button', { name: 'Diagnose' }).click();
     await expect(page.getByRole('region', { name: 'Suggested Setup Changes' })).toBeVisible();
 
@@ -202,6 +206,7 @@ test.describe('Page navigation', () => {
     await page.getByLabel('Track').selectOption({ label: 'Spa-Francorchamps' });
     await page.getByRole('button', { name: 'Submit' }).click();
     await expect(page.getByRole('region', { name: 'Current Session' })).toBeVisible();
+    await addHandlingCharacteristic(page, 'Oversteer');
     await page.getByRole('button', { name: 'Diagnose' }).click();
     await expect(page.getByRole('region', { name: 'Suggested Setup Changes' })).toBeVisible();
 
@@ -290,6 +295,7 @@ test.describe('Page navigation', () => {
     await page.getByLabel('Track').selectOption({ label: 'Spa-Francorchamps' });
     await page.getByRole('button', { name: 'Submit' }).click();
     await expect(page.getByRole('region', { name: 'Current Session' })).toBeVisible();
+    await addHandlingCharacteristic(page, 'Oversteer');
     await page.getByRole('button', { name: 'Diagnose' }).click();
     await expect(page.getByRole('region', { name: 'Suggested Setup Changes' })).toBeVisible();
 
@@ -312,6 +318,7 @@ test.describe('Page navigation', () => {
     await page.getByLabel('Track').selectOption({ label: 'Spa-Francorchamps' });
     await page.getByRole('button', { name: 'Submit' }).click();
     await expect(page.getByRole('region', { name: 'Current Session' })).toBeVisible();
+    await addHandlingCharacteristic(page, 'Oversteer');
     await page.getByRole('button', { name: 'Diagnose' }).click();
     await expect(page.getByRole('region', { name: 'Suggested Setup Changes' })).toBeVisible();
 

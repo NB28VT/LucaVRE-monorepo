@@ -39,7 +39,7 @@ function DeleteConfirmationModal({
             onClick={onCancel}
             disabled={isDeleting}
           >
-            &times;
+            <span aria-hidden="true">&times;</span>
           </button>
         </div>
 

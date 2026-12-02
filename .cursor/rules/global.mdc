@@ -6,6 +6,7 @@ alwaysApply: true
 
 # Context Routing
 * **Master Context:** Before planning any major structural changes, always reference the master application blueprint at `@docs/PRD.md`.
+* **README sync:** When making major architecture changes (monorepo layout, how services talk to each other, boot/test flows, required infra) or changing dependencies / version requirements (Ruby, Node, gems, npm packages that affect setup, Postgres/Redis assumptions, API keys, env vars), update `@README.md` in the same change so local setup and stack docs stay accurate. Skip trivial dependency bumps that do not change how a developer installs, runs, or configures the app.
 
 # Guidelines for development
 - **Iterative Development**: Prefer committing small, iterative changes

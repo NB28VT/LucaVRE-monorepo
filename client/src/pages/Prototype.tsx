@@ -491,7 +491,6 @@ function Prototype() {
         {page === 'start' ? (
           <section className="flex w-full flex-1 flex-col items-center justify-center gap-10 text-center" aria-label="Start">
             <header className="flex flex-col gap-3">
-              <p className="m-0 text-lg font-bold tracking-[0.16em] text-accent uppercase">LucaVRE</p>
               <h1 className="m-0 font-display text-7xl font-bold tracking-tight text-ink">Luca</h1>
               <p className="m-0 text-xl text-muted">Virtual Race Engineer</p>
             </header>

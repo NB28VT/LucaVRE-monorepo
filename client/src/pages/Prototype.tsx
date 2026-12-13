@@ -227,28 +227,6 @@ function FieldSelect({
   );
 }
 
-function SessionReadout({ carName, trackName }: { carName: string; trackName: string }) {
-  return (
-    <div className="relative w-full overflow-hidden rounded-md border border-hairline bg-linear-to-br from-surface to-surface-raised px-5 py-2.5 before:absolute before:top-0 before:left-0 before:h-3.5 before:w-3.5 before:rounded-tl before:border-t-2 before:border-l-2 before:border-accent after:absolute after:right-0 after:bottom-0 after:h-3.5 after:w-3.5 after:rounded-br after:border-r-2 after:border-b-2 after:border-accent">
-      <div className="flex items-start gap-3">
-        <div className="min-w-0 flex-1">
-          <span className="font-display text-[0.62rem] font-bold tracking-[0.12em] text-muted uppercase">Car</span>
-          <p className="font-display text-[0.95rem] leading-snug font-bold tracking-tight text-ink wrap-break-word">
-            {carName}
-          </p>
-        </div>
-        <div className="w-px self-stretch bg-linear-to-b from-transparent via-hairline to-transparent" aria-hidden="true" />
-        <div className="min-w-0 flex-1">
-          <span className="font-display text-[0.62rem] font-bold tracking-[0.12em] text-muted uppercase">Track</span>
-          <p className="font-display text-[0.95rem] leading-snug font-bold tracking-tight text-ink wrap-break-word">
-            {trackName}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function Prototype() {
   const [page, setPage] = useState<PrototypePage>('start');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -516,7 +494,16 @@ function Prototype() {
           </section>
         ) : (
           <section className="flex min-h-0 flex-1 flex-col gap-8" aria-label={PAGE_TITLES[page]}>
-            <div className="relative flex items-center justify-between gap-3">
+            <div
+              className={`relative flex flex-col ${
+                sessionStatus && activeSession ? '-mx-5 -mt-6 gap-2 border-b border-accent' : ''
+              }`}
+            >
+            <div
+              className={`flex items-center justify-between gap-3 ${
+                sessionStatus && activeSession ? 'px-5 pt-4' : ''
+              }`}
+            >
               {page === 'sessions' ? (
                 <button
                   type="button"
@@ -547,7 +534,7 @@ function Prototype() {
               )}
 
               {sessionStatus ? (
-                <h2 className="m-0 flex flex-1 items-center justify-center gap-2 font-display text-lg font-bold tracking-widest text-cyan uppercase">
+                <h2 className="m-0 flex flex-1 items-center justify-center gap-2 font-display text-xl font-bold tracking-wide text-cyan uppercase">
                   <span className="h-2.5 w-2.5 shrink-0 animate-hub-pulse rounded-full bg-cyan" aria-hidden="true" />
                   {sessionStatus}
                 </h2>
@@ -604,6 +591,27 @@ function Prototype() {
                   </div>
                 ) : null}
               </div>
+            </div>
+            {sessionStatus && activeSession ? (
+              <>
+                <div className="h-px bg-accent" aria-hidden="true" />
+                <div className="flex items-start gap-3 px-5 pb-2">
+                  <div className="min-w-0 flex-1">
+                    <span className="font-display text-[0.55rem] font-bold tracking-[0.12em] text-muted uppercase">Car</span>
+                    <p className="font-display text-sm leading-tight font-bold tracking-tight text-ink wrap-break-word">
+                      {activeSession.carName}
+                    </p>
+                  </div>
+                  <div className="w-px self-stretch bg-accent/40" aria-hidden="true" />
+                  <div className="min-w-0 flex-1">
+                    <span className="font-display text-[0.55rem] font-bold tracking-[0.12em] text-muted uppercase">Track</span>
+                    <p className="font-display text-sm leading-tight font-bold tracking-tight text-ink wrap-break-word">
+                      {activeSession.trackName}
+                    </p>
+                  </div>
+                </div>
+              </>
+            ) : null}
             </div>
 
             {page === 'sessions' ? (
@@ -668,15 +676,10 @@ function Prototype() {
 
             {page === 'current' && activeSession ? (
               <>
-                <SessionReadout
-                  carName={activeSession.carName}
-                  trackName={activeSession.trackName}
-                />
-
                 <div className="flex flex-col gap-3 rounded-md border border-hairline bg-surface p-5">
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className="m-0 text-[1.05rem] font-bold text-ink">Handling Deficits</h3>
-                    <span className="font-display text-base font-bold tracking-wide text-muted uppercase">
+                    <h3 className="m-0 text-2xl font-bold text-ink">Handling Deficits</h3>
+                    <span className="font-display text-xl font-bold tracking-wide text-muted uppercase">
                       {activeDeficits.length}/{MAX_DEFICITS}
                     </span>
                   </div>
@@ -691,47 +694,18 @@ function Prototype() {
                         const symptomLabel = SYMPTOM_LABELS[deficit.symptom];
 
                         return (
-                          <li
-                            key={deficit.id}
-                            className="flex flex-col gap-1.5 rounded-md border border-hairline bg-surface-raised px-3.5 py-2.5"
-                          >
-                            <span className="text-sm font-semibold text-accent">{locationLabel}</span>
-                            <div className="flex items-center justify-between gap-3">
-                              <div className="flex min-w-0 flex-col gap-0.5 text-xs font-medium">
-                                {phaseLabel ? <span className="text-cyan">Phase: {phaseLabel}</span> : null}
-                                <span className="inline-flex items-center gap-1.5 text-danger">
-                                  <span aria-hidden="true">✗</span>
-                                  {symptomLabel}
-                                </span>
-                              </div>
-                              <div className="flex shrink-0 items-center gap-1.5">
-                                <button
-                                  type="button"
-                                  className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-hairline bg-transparent text-lg text-muted transition-colors hover:border-accent hover:text-accent"
-                                  aria-label={`Edit ${locationLabel}`}
-                                  onClick={() => openEditDeficit(deficit)}
-                                >
-                                  ✎
-                                </button>
-                                <button
-                                  type="button"
-                                  className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-hairline bg-transparent text-lg text-muted transition-colors hover:border-danger hover:text-danger"
-                                  aria-label={`Delete ${locationLabel}`}
-                                  onClick={() => setDeletingDeficitId(deficit.id)}
-                                >
-                                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
-                                    <path
-                                      d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12"
-                                      fill="none"
-                                      stroke="currentColor"
-                                      strokeWidth="2"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                    />
-                                  </svg>
-                                </button>
-                              </div>
-                            </div>
+                          <li key={deficit.id}>
+                            <button
+                              type="button"
+                              className="flex min-h-11 w-full flex-col items-start gap-1.5 rounded-md border border-hairline bg-surface-raised px-3.5 py-2.5 text-left transition-colors hover:border-lime"
+                              onClick={() => openEditDeficit(deficit)}
+                            >
+                              <span className="text-sm font-semibold text-lime">Location: {locationLabel}</span>
+                              {phaseLabel ? (
+                                <span className="text-sm font-semibold text-violet">Phase: {phaseLabel}</span>
+                              ) : null}
+                              <span className="text-sm font-semibold text-danger">Deficit: {symptomLabel}</span>
+                            </button>
                           </li>
                         );
                       })}
@@ -740,7 +714,7 @@ function Prototype() {
 
                   <button
                     type="button"
-                    className="min-h-11 w-full rounded-md border border-cyan bg-cyan px-4.5 py-2.5 text-[0.95rem] font-bold text-accent-ink transition-colors hover:border-cyan hover:bg-cyan/90 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-8 min-h-11 w-full rounded-md border border-accent bg-transparent px-4.5 py-2.5 text-[0.95rem] font-bold text-accent transition-colors hover:bg-accent/8 disabled:cursor-not-allowed disabled:opacity-50"
                     onClick={openAddDeficit}
                     disabled={atDeficitCap}
                   >
@@ -761,10 +735,6 @@ function Prototype() {
 
             {page === 'recommendations' && activeSession ? (
               <>
-                <SessionReadout
-                  carName={activeSession.carName}
-                  trackName={activeSession.trackName}
-                />
                 <div className="rounded-md border border-hairline bg-surface p-5">
                   <div className="mb-3 flex items-center justify-between gap-3 border-b border-hairline pb-3">
                     <span className="font-display text-[0.78rem] font-bold tracking-[0.12em] text-muted uppercase">
@@ -886,6 +856,18 @@ function Prototype() {
             >
               Save
             </button>
+            {editingDeficitId ? (
+              <button
+                type="button"
+                className="min-h-11 w-full rounded-md border border-danger bg-danger px-8 py-2.5 text-center font-bold text-ink transition-colors hover:bg-[#e14454]"
+                onClick={() => {
+                  setDeletingDeficitId(editingDeficitId);
+                  setIsAddOpen(false);
+                }}
+              >
+                Delete
+              </button>
+            ) : null}
           </div>
         </div>
       ) : null}

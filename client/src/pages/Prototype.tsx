@@ -156,7 +156,7 @@ function isDuplicateDeficit(
 }
 
 function LucaMark({ size }: { size: 'sm' | 'lg' }) {
-  const dimension = size === 'lg' ? 'h-40 w-40 text-6xl' : 'h-11 w-11 text-lg';
+  const dimension = size === 'lg' ? 'h-[52vw] w-[52vw] max-h-60 max-w-60 text-7xl' : 'h-11 w-11 text-lg';
 
   return (
     <span
@@ -487,19 +487,23 @@ function Prototype() {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-canvas">
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-canvas px-5 py-6">
+        <div
+          className={`flex min-h-0 flex-1 flex-col overflow-y-auto bg-canvas py-6 ${
+            page === 'start' ? 'px-[10vw]' : 'px-5'
+          }`}
+        >
         {page === 'start' ? (
-          <section className="flex w-full flex-1 flex-col items-center justify-center gap-10 text-center" aria-label="Start">
-            <header className="flex flex-col gap-3">
-              <h1 className="m-0 font-display text-7xl font-bold tracking-tight text-ink">Luca</h1>
-              <p className="m-0 text-xl text-muted">Virtual Race Engineer</p>
+          <section className="flex w-full flex-1 flex-col items-center justify-center gap-12 text-center" aria-label="Start">
+            <header className="flex flex-col gap-4">
+              <h1 className="m-0 font-display text-8xl font-bold tracking-tight text-ink">Luca</h1>
+              <p className="m-0 text-2xl text-muted">Virtual Race Engineer</p>
             </header>
 
             <LucaMark size="lg" />
 
             <button
               type="button"
-              className="min-h-14 rounded-md border border-accent bg-accent px-12 py-4 text-xl font-bold text-accent-ink transition-colors hover:border-accent-hover hover:bg-accent-hover"
+              className="min-h-16 w-full rounded-md border border-accent bg-accent px-12 py-5 text-2xl font-bold text-accent-ink transition-colors hover:border-accent-hover hover:bg-accent-hover"
               onClick={() => goTo('sessions')}
             >
               Start

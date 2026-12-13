@@ -229,7 +229,7 @@ function FieldSelect({
 
 function SessionReadout({ carName, trackName }: { carName: string; trackName: string }) {
   return (
-    <div className="relative mx-auto w-4/5 overflow-hidden rounded-md border border-hairline bg-linear-to-br from-surface to-surface-raised px-5 py-2.5 before:absolute before:top-0 before:left-0 before:h-3.5 before:w-3.5 before:rounded-tl before:border-t-2 before:border-l-2 before:border-accent after:absolute after:right-0 after:bottom-0 after:h-3.5 after:w-3.5 after:rounded-br after:border-r-2 after:border-b-2 after:border-accent">
+    <div className="relative w-full overflow-hidden rounded-md border border-hairline bg-linear-to-br from-surface to-surface-raised px-5 py-2.5 before:absolute before:top-0 before:left-0 before:h-3.5 before:w-3.5 before:rounded-tl before:border-t-2 before:border-l-2 before:border-accent after:absolute after:right-0 after:bottom-0 after:h-3.5 after:w-3.5 after:rounded-br after:border-r-2 after:border-b-2 after:border-accent">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <span className="font-display text-[0.62rem] font-bold tracking-[0.12em] text-muted uppercase">Car</span>
@@ -552,7 +552,7 @@ function Prototype() {
                   {sessionStatus}
                 </h2>
               ) : (
-                <h2 className="m-0 flex-1 text-center text-xl leading-tight font-bold tracking-tight text-ink sm:text-[1.6rem]">
+                <h2 className="m-0 flex-1 text-center font-display text-2xl leading-tight font-bold tracking-tight text-ink">
                   {PAGE_TITLES[page]}
                 </h2>
               )}
@@ -585,7 +585,7 @@ function Prototype() {
                         <button
                           type="button"
                           role="menuitem"
-                          className="flex min-h-11 w-full items-center px-4 text-left text-sm font-semibold text-ink transition-colors hover:bg-surface"
+                          className="flex min-h-11 w-full items-center px-4 text-left font-display text-base font-bold text-ink transition-colors hover:bg-surface"
                           onClick={() => goTo('sessions')}
                         >
                           My Sessions
@@ -676,7 +676,7 @@ function Prototype() {
                 <div className="flex flex-col gap-3 rounded-md border border-hairline bg-surface p-5">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="m-0 text-[1.05rem] font-bold text-ink">Handling Deficits</h3>
-                    <span className="font-display text-xs font-bold tracking-wide text-muted uppercase">
+                    <span className="font-display text-base font-bold tracking-wide text-muted uppercase">
                       {activeDeficits.length}/{MAX_DEFICITS}
                     </span>
                   </div>
@@ -719,7 +719,16 @@ function Prototype() {
                                   aria-label={`Delete ${locationLabel}`}
                                   onClick={() => setDeletingDeficitId(deficit.id)}
                                 >
-                                  ⌫
+                                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+                                    <path
+                                      d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="2"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    />
+                                  </svg>
                                 </button>
                               </div>
                             </div>
@@ -731,11 +740,11 @@ function Prototype() {
 
                   <button
                     type="button"
-                    className="min-h-11 self-start rounded-md border border-dashed border-hairline bg-transparent px-4.5 py-2.5 text-[0.95rem] font-bold text-accent transition-colors hover:border-accent hover:bg-accent/8 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="min-h-11 w-full rounded-md border border-cyan bg-cyan px-4.5 py-2.5 text-[0.95rem] font-bold text-accent-ink transition-colors hover:border-cyan hover:bg-cyan/90 disabled:cursor-not-allowed disabled:opacity-50"
                     onClick={openAddDeficit}
                     disabled={atDeficitCap}
                   >
-                    {atDeficitCap ? '5 Max' : '+ Add'}
+                    {atDeficitCap ? '5 Max' : 'Add'}
                   </button>
                 </div>
 

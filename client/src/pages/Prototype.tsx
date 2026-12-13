@@ -486,8 +486,7 @@ function Prototype() {
   const phaseDisabled = draftLocation === 'global';
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex justify-center py-6">
-      <div className="relative w-[390px] h-[844px] bg-white rounded-[32px] overflow-hidden shadow-2xl border border-zinc-800 flex flex-col">
+    <div className="relative flex min-h-screen flex-col bg-canvas">
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-canvas px-5 py-6">
         {page === 'start' ? (
           <section className="flex flex-col items-center gap-8 text-center" aria-label="Start">
@@ -917,7 +916,6 @@ function Prototype() {
           </div>
         </div>
       ) : null}
-      </div>
     </div>
   );
 }

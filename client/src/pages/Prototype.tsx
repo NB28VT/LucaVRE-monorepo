@@ -234,15 +234,9 @@ function FieldSelect({
   );
 }
 
-function SessionReadout({ carName, trackName, statusLabel }: { carName: string; trackName: string; statusLabel: string }) {
+function SessionReadout({ carName, trackName }: { carName: string; trackName: string }) {
   return (
-    <div className="relative overflow-hidden rounded-md border border-hairline bg-linear-to-br from-surface to-surface-raised px-5 py-2.5 before:absolute before:top-0 before:left-0 before:h-3.5 before:w-3.5 before:rounded-tl before:border-t-2 before:border-l-2 before:border-accent after:absolute after:right-0 after:bottom-0 after:h-3.5 after:w-3.5 after:rounded-br after:border-r-2 after:border-b-2 after:border-accent">
-      <div className="mb-1.5 flex items-center gap-3">
-        <p className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-widest text-cyan uppercase">
-          <span className="h-2.5 w-2.5 shrink-0 animate-hub-pulse rounded-full bg-cyan" aria-hidden="true" />
-          {statusLabel}
-        </p>
-      </div>
+    <div className="relative mx-auto w-4/5 overflow-hidden rounded-md border border-hairline bg-linear-to-br from-surface to-surface-raised px-5 py-2.5 before:absolute before:top-0 before:left-0 before:h-3.5 before:w-3.5 before:rounded-tl before:border-t-2 before:border-l-2 before:border-accent after:absolute after:right-0 after:bottom-0 after:h-3.5 after:w-3.5 after:rounded-br after:border-r-2 after:border-b-2 after:border-accent">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <span className="font-display text-[0.62rem] font-bold tracking-[0.12em] text-muted uppercase">Car</span>
@@ -337,6 +331,24 @@ function Prototype() {
     setActiveSessionId(sessionId);
     goTo('current');
   }
+
+  function handleBack(): void {
+    if (page === 'recommendations' || page === 'loading') {
+      goTo('current');
+      return;
+    }
+
+    goTo('sessions');
+  }
+
+  const sessionStatus =
+    page === 'current'
+      ? 'Current Session'
+      : page === 'loading'
+        ? 'Diagnosing'
+        : page === 'recommendations'
+          ? 'Session Active'
+          : null;
 
   function handleCreateSession(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
@@ -510,31 +522,62 @@ function Prototype() {
             </button>
           </section>
         ) : (
-          <section className="flex flex-col gap-8" aria-label={PAGE_TITLES[page]}>
+          <section className="flex min-h-0 flex-1 flex-col gap-8" aria-label={PAGE_TITLES[page]}>
             <div className="relative flex items-center justify-between gap-3">
-              <button
-                type="button"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full"
-                aria-label="Go to My Sessions"
-                onClick={() => goTo('sessions')}
-              >
-                <LucaMark size="sm" />
-              </button>
+              {page === 'sessions' ? (
+                <button
+                  type="button"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full p-0"
+                  aria-label="Go to My Sessions"
+                  onClick={() => goTo('sessions')}
+                >
+                  <LucaMark size="sm" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-surface p-0 text-ink transition-colors hover:border-accent hover:bg-surface-raised"
+                  aria-label="Back"
+                  onClick={handleBack}
+                >
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+                    <path
+                      d="M14.5 6.5 8.5 12l6 5.5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+              )}
 
-              <h2 className="m-0 flex-1 text-center text-xl leading-tight font-bold tracking-tight text-ink sm:text-[1.6rem]">
-                {PAGE_TITLES[page]}
-              </h2>
+              {sessionStatus ? (
+                <h2 className="m-0 flex flex-1 items-center justify-center gap-2 font-display text-lg font-bold tracking-widest text-cyan uppercase">
+                  <span className="h-2.5 w-2.5 shrink-0 animate-hub-pulse rounded-full bg-cyan" aria-hidden="true" />
+                  {sessionStatus}
+                </h2>
+              ) : (
+                <h2 className="m-0 flex-1 text-center text-xl leading-tight font-bold tracking-tight text-ink sm:text-[1.6rem]">
+                  {PAGE_TITLES[page]}
+                </h2>
+              )}
 
               <div className="relative" ref={menuRef}>
                 <button
                   type="button"
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-hairline bg-surface text-xl text-ink transition-colors hover:border-accent hover:bg-surface-raised"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-surface p-0 text-ink transition-colors hover:border-accent hover:bg-surface-raised"
                   aria-label="Open menu"
                   aria-expanded={menuOpen}
                   aria-controls={menuId}
                   onClick={() => setMenuOpen((open) => !open)}
                 >
-                  <span aria-hidden="true">☰</span>
+                  <span className="flex h-3.5 w-4 flex-col justify-between" aria-hidden="true">
+                    <span className="h-0.5 w-full rounded-full bg-current" />
+                    <span className="h-0.5 w-full rounded-full bg-current" />
+                    <span className="h-0.5 w-full rounded-full bg-current" />
+                  </span>
                 </button>
 
                 {menuOpen ? (
@@ -636,7 +679,6 @@ function Prototype() {
                 <SessionReadout
                   carName={activeSession.carName}
                   trackName={activeSession.trackName}
-                  statusLabel="Current Session"
                 />
 
                 <div className="flex flex-col gap-3 rounded-md border border-hairline bg-surface p-5">
@@ -710,17 +752,10 @@ function Prototype() {
             ) : null}
 
             {page === 'loading' && activeSession ? (
-              <>
-                <SessionReadout
-                  carName={activeSession.carName}
-                  trackName={activeSession.trackName}
-                  statusLabel="Diagnosing"
-                />
-                <div className="flex min-h-64 flex-col items-center justify-center gap-4 rounded-lg border border-hairline bg-surface">
-                  <span className="h-3 w-3 animate-hub-pulse rounded-full bg-cyan" aria-hidden="true" />
-                  <p className="m-0 font-display text-xl font-bold tracking-widest text-cyan uppercase">Loading..</p>
-                </div>
-              </>
+              <div className="flex flex-1 flex-col items-center justify-center gap-4">
+                <span className="h-3 w-3 animate-hub-pulse rounded-full bg-cyan" aria-hidden="true" />
+                <p className="m-0 font-display text-xl font-bold tracking-widest text-cyan uppercase">Loading..</p>
+              </div>
             ) : null}
 
             {page === 'recommendations' && activeSession ? (
@@ -728,7 +763,6 @@ function Prototype() {
                 <SessionReadout
                   carName={activeSession.carName}
                   trackName={activeSession.trackName}
-                  statusLabel="Session Active"
                 />
                 <div className="rounded-md border border-hairline bg-surface p-5">
                   <div className="mb-3 flex items-center justify-between gap-3 border-b border-hairline pb-3">
@@ -778,21 +812,30 @@ function Prototype() {
             aria-labelledby="prototype-deficit-title"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex flex-col gap-3 pt-12">
-              <h3 id="prototype-deficit-title" className="m-0 text-center text-[1.15rem] font-bold text-ink">
+            <div className="relative pt-12">
+              <h3 id="prototype-deficit-title" className="m-0 w-full text-center text-[1.15rem] font-bold text-ink">
                 Handling Deficit
               </h3>
               <button
                 type="button"
-                className="absolute top-2.5 right-2.5 inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-transparent text-2xl leading-none text-muted transition-colors hover:border-danger hover:text-danger"
+                className="absolute top-0 right-0 inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-transparent p-0 text-muted transition-colors hover:border-danger hover:text-danger"
                 aria-label="Close"
                 onClick={() => setIsAddOpen(false)}
               >
-                <span aria-hidden="true">×</span>
+                <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+                  <path
+                    d="M6 6l12 12M18 6 6 18"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </button>
             </div>
 
             <div className="flex flex-col gap-3">
+              {deficitError ? <p className="m-0 text-sm font-semibold text-danger">{deficitError}</p> : null}
               <FieldSelect
                 id="prototype-location"
                 label="Location"
@@ -833,18 +876,15 @@ function Prototype() {
                 options={SYMPTOM_OPTIONS}
                 error={null}
               />
-              {deficitError ? <p className="m-0 text-sm font-semibold text-danger">{deficitError}</p> : null}
             </div>
 
-            <div className="flex justify-end">
-              <button
-                type="button"
-                className="min-h-11 rounded-md border border-accent bg-accent px-8 py-2.5 font-bold text-accent-ink transition-colors hover:border-accent-hover hover:bg-accent-hover"
-                onClick={saveDeficit}
-              >
-                Save
-              </button>
-            </div>
+            <button
+              type="button"
+              className="min-h-11 w-full rounded-md border border-accent bg-accent px-8 py-2.5 text-center font-bold text-accent-ink transition-colors hover:border-accent-hover hover:bg-accent-hover"
+              onClick={saveDeficit}
+            >
+              Save
+            </button>
           </div>
         </div>
       ) : null}

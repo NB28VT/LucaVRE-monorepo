@@ -34,6 +34,12 @@ You are a senior frontend software engineer. Always write code that respects the
 2. When executing a phase of an approved plan, write the Playwright test *first*.
 3. Execute the local test suite using the terminal tool to confirm a test fails before modifying source components to make it pass.
 
+## Prototype Route
+Skip the Playwright test suite for every iteration on the `/prototype` route, including work in `client/src/pages/Prototype.tsx` and `client/src/pages/Prototype.css`.
+- Do not write Playwright tests first.
+- Do not run `npx playwright test` to confirm a failing test or to declare the change complete.
+- Verify prototype changes by asking the user to check `http://localhost:5173/prototype` in the browser.
+
 # Coding Standards
 - Write clean, modular, and strictly-typed [TypeScript] code.
 - Prefer functional programming patterns and descriptive variable names.

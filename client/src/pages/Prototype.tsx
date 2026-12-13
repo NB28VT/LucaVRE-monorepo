@@ -132,13 +132,6 @@ const PAGE_TITLES: Record<Exclude<PrototypePage, 'start'>, string> = {
   recommendations: 'Setup Recommendations',
 };
 
-const NAV_ITEMS: { id: Exclude<PrototypePage, 'start' | 'loading'>; label: string }[] = [
-  { id: 'sessions', label: 'My Sessions' },
-  { id: 'new', label: 'New Session' },
-  { id: 'current', label: 'Current Session' },
-  { id: 'recommendations', label: 'Setup Recommendations' },
-];
-
 function formatDateLabel(date: Date): string {
   return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
 }
@@ -587,20 +580,19 @@ function Prototype() {
                     role="menu"
                     aria-label="Prototype navigation"
                   >
-                    {NAV_ITEMS.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        role="menuitem"
-                        className={`flex min-h-11 w-full items-center px-4 text-left text-sm font-semibold transition-colors hover:bg-surface ${
-                          page === item.id ? 'text-accent' : 'text-ink'
-                        }`}
-                        onClick={() => goTo(item.id)}
-                      >
-                        {item.label}
-                      </button>
-                    ))}
-                    <div className="h-px bg-hairline" aria-hidden="true" />
+                    {page === 'sessions' ? null : (
+                      <>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          className="flex min-h-11 w-full items-center px-4 text-left text-sm font-semibold text-ink transition-colors hover:bg-surface"
+                          onClick={() => goTo('sessions')}
+                        >
+                          My Sessions
+                        </button>
+                        <div className="h-px bg-hairline" aria-hidden="true" />
+                      </>
+                    )}
                     <button
                       type="button"
                       role="menuitem"

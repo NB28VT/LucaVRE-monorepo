@@ -490,11 +490,7 @@ function Prototype() {
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-canvas px-5 py-6">
         {page === 'start' ? (
           <section className="flex flex-col items-center gap-8 text-center" aria-label="Start">
-            <header className="flex flex-col gap-2 pt-5">
-              <p className="m-0 text-sm font-bold tracking-[0.16em] text-accent uppercase">LucaVRE</p>
-              <h1 className="m-0 font-display text-5xl font-bold tracking-tight text-ink sm:text-6xl">Luca</h1>
-              <p className="m-0 text-base text-muted">Virtual Race Engineer</p>
-            </header>
+            <h1 className="m-0 text-base font-normal text-muted">Virtual Race Engineer</h1>
 
             <LucaMark size="lg" />
 

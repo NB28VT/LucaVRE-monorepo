@@ -156,7 +156,7 @@ function isDuplicateDeficit(
 }
 
 function LucaMark({ size }: { size: 'sm' | 'lg' }) {
-  const dimension = size === 'lg' ? 'h-28 w-28 text-4xl' : 'h-11 w-11 text-lg';
+  const dimension = size === 'lg' ? 'h-40 w-40 text-6xl' : 'h-11 w-11 text-lg';
 
   return (
     <span
@@ -489,18 +489,18 @@ function Prototype() {
     <div className="relative flex min-h-screen flex-col bg-canvas">
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-canvas px-5 py-6">
         {page === 'start' ? (
-          <section className="flex flex-col items-center gap-8 text-center" aria-label="Start">
-            <header className="flex flex-col gap-2 pt-5">
-              <p className="m-0 text-sm font-bold tracking-[0.16em] text-accent uppercase">LucaVRE</p>
-              <h1 className="m-0 font-display text-5xl font-bold tracking-tight text-ink sm:text-6xl">Luca</h1>
-              <p className="m-0 text-base text-muted">Virtual Race Engineer</p>
+          <section className="flex w-full flex-1 flex-col items-center justify-center gap-10 text-center" aria-label="Start">
+            <header className="flex flex-col gap-3">
+              <p className="m-0 text-lg font-bold tracking-[0.16em] text-accent uppercase">LucaVRE</p>
+              <h1 className="m-0 font-display text-7xl font-bold tracking-tight text-ink">Luca</h1>
+              <p className="m-0 text-xl text-muted">Virtual Race Engineer</p>
             </header>
 
             <LucaMark size="lg" />
 
             <button
               type="button"
-              className="min-h-11 rounded-md border border-accent bg-accent px-10 py-3 text-base font-bold text-accent-ink transition-colors hover:border-accent-hover hover:bg-accent-hover"
+              className="min-h-14 rounded-md border border-accent bg-accent px-12 py-4 text-xl font-bold text-accent-ink transition-colors hover:border-accent-hover hover:bg-accent-hover"
               onClick={() => goTo('sessions')}
             >
               Start

@@ -47,6 +47,19 @@ Always run tests before declaring a task complete.
 - **Setup Changes**: The Anthropic LLM can only recommend setup changes that are available in Le Mans Ultimate.
 
 ## Design Feedback
-- **Feedback Format**: Always end design feedback with a short, numbered checklist of Tailwind adjustments I can hand off to another agent to apply.
-- **Knowledge Level**: When providing feedback on UI design, assume a limited knowledge of UI and UX concepts. Explain suggestions in plain language with very brief notes on concepts.
-- **Verbosity**: Keep design feedback brief and high level, even if the recommended Tailwind adjustments are extensive
+- **Structure**: Format all UI feedback into the two exact sections below. Skip any intro paragraph, summary, or JSX/HTML code blocks.
+- **Section 1 (High-Level Visual Feedback)**:
+  - Write 2 to 4 short bullet points giving a plain-English critique of hierarchy, spacing, contrast, or mobile usability.
+  - Assume basic UI/UX knowledge and keep each bullet to 2 short sentences maximum explaining what feels off and why.
+- **Section 2 (Tailwind Adjustments)**:
+  - End with a numbered checklist of 3 to 5 specific Tailwind class changes for another agent to apply.
+  - Keep each item to 1 sentence naming the exact element and Tailwind classes (for example, `p-4`, `gap-3`, `min-h-[44px]`).
+
+### Example Output Format
+**High-Level Visual Feedback**
+* **Crowded header:** The title and action button sit too close together, which makes the top of the screen feel cluttered on a 390px phone. Giving them breathing room helps the user spot the primary button faster.
+* **Weak text hierarchy:** The subtitle is nearly the same size and weight as the main heading, so nothing stands out first. Making the heading bolder guides the eye immediately to the page purpose.
+
+**Tailwind Adjustments**
+1. Increase the header container padding from `p-2` to `p-4` and add `gap-3`.
+2. Change the page heading from `text-base font-medium` to `text-xl font-bold`.

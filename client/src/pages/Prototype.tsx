@@ -216,7 +216,7 @@ function FieldSelect({
       </label>
       <select
         id={id}
-        className={`proto-select min-h-11 w-full cursor-pointer rounded-md border border-hairline bg-surface-raised py-2.5 pr-9 pl-3.5 font-semibold transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
+        className={`proto-select min-h-11 w-full cursor-pointer rounded-md border border-hairline bg-surface-raised py-2.5 pr-9 pl-3.5 text-lg font-semibold transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
           value ? 'text-ink' : emptyClassName
         }`}
         value={value}
@@ -655,8 +655,8 @@ function Prototype() {
             ) : null}
 
             {page === 'new' ? (
-              <form className="flex flex-col gap-3 pb-24" onSubmit={handleCreateSession}>
-                <p className="m-0 text-[0.95rem] text-muted">Select Car and Track</p>
+              <form className="flex flex-col gap-4 pb-24" onSubmit={handleCreateSession}>
+                <p className="m-0 text-base text-muted">Select Car and Track</p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <FieldSelect
                     id="prototype-car"
@@ -669,8 +669,8 @@ function Prototype() {
                     placeholder="Select a GT3 car…"
                     options={CARS.map((car) => ({ value: car.id, label: car.name }))}
                     error={carError}
-                    labelClassName="mb-1.5 block text-sm font-semibold tracking-wide text-neutral-400 uppercase"
-                    cardClassName="rounded-md border border-neutral-700 bg-surface p-5 shadow-sm"
+                    labelClassName="mb-1.5 block text-sm font-bold tracking-[0.08em] text-neutral-400 uppercase"
+                    cardClassName="rounded-md border border-neutral-700 bg-surface p-6 shadow-sm"
                     emptyClassName="text-neutral-300"
                   />
                   <FieldSelect
@@ -684,8 +684,8 @@ function Prototype() {
                     placeholder="Select a track…"
                     options={TRACKS.map((track) => ({ value: track.id, label: track.name }))}
                     error={trackError}
-                    labelClassName="mb-1.5 block text-sm font-semibold tracking-wide text-neutral-400 uppercase"
-                    cardClassName="rounded-md border border-neutral-700 bg-surface p-5 shadow-sm"
+                    labelClassName="mb-1.5 block text-sm font-bold tracking-[0.08em] text-neutral-400 uppercase"
+                    cardClassName="rounded-md border border-neutral-700 bg-surface p-6 shadow-sm"
                     emptyClassName="text-neutral-300"
                   />
                 </div>

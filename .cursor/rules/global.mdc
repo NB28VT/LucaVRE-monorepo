@@ -19,6 +19,7 @@ When you finish implementation that leaves uncommitted changes in this repo:
 - List only the paths that belong in that commit. Do not `git add -A` or `git add .`.
 - Match this repository's short title-plus-why style: one title line, a blank line, then one sentence on why.
 - If the work was split so the user can commit between parts, give a separate block for each part.
+- After each commit message recommendaiton, ask the user if they are ready to commit, if not preserve the changes and combine them into one commit message when the user says they are ready. Do not commit yourself.
 
 ```bash
 git add app/controllers/api/v1/diagnostics_controller.rb config/routes.rb
@@ -44,3 +45,6 @@ Always run tests before declaring a task complete.
 ## Product Constraints
 - **Car and Track Selection**: A user can only select tracks availabile in Le Mans Ultimate, and can only select from the GT3 cars in the game.
 - **Setup Changes**: The Anthropic LLM can only recommend setup changes that are available in Le Mans Ultimate.
+
+## Design Feedback
+- **Knowledge Level**: When providing feedback on UI design, assume a limited knowledge of UI and UX concepts. Explain suggestions in plain language with very brief notes on concepts.

@@ -47,4 +47,6 @@ Always run tests before declaring a task complete.
 - **Setup Changes**: The Anthropic LLM can only recommend setup changes that are available in Le Mans Ultimate.
 
 ## Design Feedback
+- **Feedback Format**: Always end design feedback with a short, numbered checklist of Tailwind adjustments I can hand off to another agent to apply.
 - **Knowledge Level**: When providing feedback on UI design, assume a limited knowledge of UI and UX concepts. Explain suggestions in plain language with very brief notes on concepts.
+- **Verbosity**: Keep design feedback brief and high level, even if the recommended Tailwind adjustments are extensive

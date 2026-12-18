@@ -1,0 +1,52 @@
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+
+@source "./Prototype.tsx";
+
+@theme {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Rajdhani', var(--font-sans);
+  --color-canvas: #0b0d12;
+  --color-surface: #151821;
+  --color-surface-raised: #1c202c;
+  --color-hairline: #2a2f3d;
+  --color-ink: #f4f5f7;
+  --color-muted: #a3a9b8;
+  --color-accent: #ff6b35;
+  --color-accent-hover: #ff8558;
+  --color-accent-ink: #1a0d05;
+  --color-cyan: #2dd4ff;
+  --color-lime: #b7e36a;
+  --color-violet: #c9a6ff;
+  --color-danger: #ff5c6c;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --animate-hub-pulse: hub-pulse 2s ease-in-out infinite;
+}
+
+@keyframes hub-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(45, 212, 255, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(45, 212, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(45, 212, 255, 0);
+  }
+}
+
+.proto-select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #a3a9b8 50%),
+    linear-gradient(135deg, #a3a9b8 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.15rem) center,
+    calc(100% - 0.85rem) center;
+  background-size:
+    0.3rem 0.3rem,
+    0.3rem 0.3rem;
+  background-repeat: no-repeat;
+}

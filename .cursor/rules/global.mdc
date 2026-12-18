@@ -19,6 +19,7 @@ When you finish implementation that leaves uncommitted changes in this repo:
 - List only the paths that belong in that commit. Do not `git add -A` or `git add .`.
 - Match this repository's short title-plus-why style: one title line, a blank line, then one sentence on why.
 - If the work was split so the user can commit between parts, give a separate block for each part.
+- After each commit message recommendaiton, ask the user if they are ready to commit, if not preserve the changes and combine them into one commit message when the user says they are ready. Do not commit yourself.
 
 ```bash
 git add app/controllers/api/v1/diagnostics_controller.rb config/routes.rb
@@ -44,3 +45,21 @@ Always run tests before declaring a task complete.
 ## Product Constraints
 - **Car and Track Selection**: A user can only select tracks availabile in Le Mans Ultimate, and can only select from the GT3 cars in the game.
 - **Setup Changes**: The Anthropic LLM can only recommend setup changes that are available in Le Mans Ultimate.
+
+## Design Feedback
+- **Structure**: Format all UI feedback into the two exact sections below. Skip any intro paragraph, summary, or JSX/HTML code blocks.
+- **Section 1 (High-Level Visual Feedback)**:
+  - Write 2 to 4 short bullet points giving a plain-English critique of hierarchy, spacing, contrast, or mobile usability.
+  - Assume basic UI/UX knowledge and keep each bullet to 2 short sentences maximum explaining what feels off and why.
+- **Section 2 (Tailwind Adjustments)**:
+  - End with a numbered checklist of 3 to 5 specific Tailwind class changes for another agent to apply.
+  - Keep each item to 1 sentence naming the exact element and Tailwind classes (for example, `p-4`, `gap-3`, `min-h-[44px]`).
+
+### Example Output Format
+**High-Level Visual Feedback**
+* **Crowded header:** The title and action button sit too close together, which makes the top of the screen feel cluttered on a 390px phone. Giving them breathing room helps the user spot the primary button faster.
+* **Weak text hierarchy:** The subtitle is nearly the same size and weight as the main heading, so nothing stands out first. Making the heading bolder guides the eye immediately to the page purpose.
+
+**Tailwind Adjustments**
+1. Increase the header container padding from `p-2` to `p-4` and add `gap-3`.
+2. Change the page heading from `text-base font-medium` to `text-xl font-bold`.

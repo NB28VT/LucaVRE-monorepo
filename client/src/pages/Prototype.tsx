@@ -149,7 +149,7 @@ function isDuplicateDeficit(
 }
 
 function LucaMark({ size }: { size: 'sm' | 'lg' }) {
-  const dimension = size === 'lg' ? 'h-[52vw] w-[52vw] max-h-60 max-w-60 text-7xl' : 'h-11 w-11 text-lg';
+  const dimension = size === 'lg' ? 'h-40 w-40 text-7xl sm:h-52 sm:w-52' : 'h-11 w-11 text-lg';
 
   return (
     <span
@@ -476,17 +476,19 @@ function Prototype() {
           }`}
         >
         {page === 'start' ? (
-          <section className="flex w-full flex-1 flex-col items-center justify-center gap-12 text-center" aria-label="Start">
-            <header className="flex flex-col gap-4">
-              <h1 className="m-0 font-display text-8xl font-bold tracking-tight text-ink">Luca</h1>
-              <p className="m-0 text-2xl text-muted">Virtual Race Engineer</p>
-            </header>
+          <section className="flex w-full flex-1 flex-col items-center pb-6 text-center" aria-label="Start">
+            <div className="flex w-full flex-1 flex-col items-center justify-center gap-12">
+              <header className="flex flex-col gap-3">
+                <h1 className="m-0 font-display text-9xl font-bold tracking-tight text-ink">Luca</h1>
+                <p className="m-0 text-xl text-muted">Virtual Race Engineer</p>
+              </header>
 
-            <LucaMark size="lg" />
+              <LucaMark size="lg" />
+            </div>
 
             <button
               type="button"
-              className="min-h-16 w-full rounded-md border border-accent bg-accent px-12 py-5 text-2xl font-bold text-accent-ink transition-colors hover:border-accent-hover hover:bg-accent-hover"
+              className="min-h-16 w-full rounded-full border border-accent bg-accent px-12 py-5 text-2xl font-bold text-accent-ink transition-colors hover:border-accent-hover hover:bg-accent-hover"
               onClick={() => goTo('sessions')}
             >
               Start

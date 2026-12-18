@@ -545,11 +545,7 @@ function Prototype() {
                   {sessionStatus}
                 </h2>
               ) : (
-                <h2
-                  className={`m-0 flex-1 text-center font-display leading-tight tracking-tight text-ink ${
-                    page === 'sessions' ? 'text-3xl font-extrabold' : 'text-2xl font-bold'
-                  }`}
-                >
+                <h2 className="m-0 flex-1 text-center font-display text-3xl leading-tight font-extrabold tracking-tight text-ink">
                   {PAGE_TITLES[page]}
                 </h2>
               )}

@@ -244,6 +244,7 @@ function Prototype() {
   const [deficitError, setDeficitError] = useState<string | null>(null);
   const [requireDeficitOpen, setRequireDeficitOpen] = useState(false);
   const [deletingDeficitId, setDeletingDeficitId] = useState<string | null>(null);
+  const [confirmingSignOut, setConfirmingSignOut] = useState(false);
   const nextIdRef = useRef(3);
   const menuId = useId();
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -283,6 +284,7 @@ function Prototype() {
     setIsAddOpen(false);
     setRequireDeficitOpen(false);
     setDeletingDeficitId(null);
+    setConfirmingSignOut(false);
     setPage(nextPage);
   }
 
@@ -291,6 +293,7 @@ function Prototype() {
     setIsAddOpen(false);
     setRequireDeficitOpen(false);
     setDeletingDeficitId(null);
+    setConfirmingSignOut(false);
     setDraftCarId('');
     setDraftTrackId('');
     setCarError(null);
@@ -507,14 +510,7 @@ function Prototype() {
               }`}
             >
               {page === 'sessions' ? (
-                <button
-                  type="button"
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full p-0"
-                  aria-label="Go to My Sessions"
-                  onClick={() => goTo('sessions')}
-                >
-                  <LucaMark size="sm" />
-                </button>
+                <span className="inline-block h-11 w-11 shrink-0" aria-hidden="true" />
               ) : (
                 <button
                   type="button"
@@ -541,7 +537,11 @@ function Prototype() {
                   {sessionStatus}
                 </h2>
               ) : (
-                <h2 className="m-0 flex-1 text-center font-display text-2xl leading-tight font-bold tracking-tight text-ink">
+                <h2
+                  className={`m-0 flex-1 text-center font-display leading-tight tracking-tight text-ink ${
+                    page === 'sessions' ? 'text-3xl font-extrabold' : 'text-2xl font-bold'
+                  }`}
+                >
                   {PAGE_TITLES[page]}
                 </h2>
               )}
@@ -570,23 +570,25 @@ function Prototype() {
                     aria-label="Prototype navigation"
                   >
                     {page === 'sessions' ? null : (
-                      <>
-                        <button
-                          type="button"
-                          role="menuitem"
-                          className="flex min-h-11 w-full items-center px-4 text-left font-display text-base font-bold text-ink transition-colors hover:bg-surface"
-                          onClick={() => goTo('sessions')}
-                        >
-                          My Sessions
-                        </button>
-                        <div className="h-px bg-hairline" aria-hidden="true" />
-                      </>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className="flex min-h-11 w-full items-center px-4 text-left font-display text-base font-bold text-ink transition-colors hover:bg-surface"
+                        onClick={() => goTo('sessions')}
+                      >
+                        My Sessions
+                      </button>
                     )}
                     <button
                       type="button"
                       role="menuitem"
-                      className="flex min-h-11 w-full items-center px-4 text-left text-sm font-bold text-danger transition-colors hover:bg-surface"
-                      onClick={handleSignOut}
+                      className={`flex min-h-11 w-full items-center px-4 text-left text-sm font-bold text-danger transition-colors hover:bg-surface ${
+                        page === 'sessions' ? '' : 'border-t border-hairline'
+                      }`}
+                      onClick={() => {
+                        setMenuOpen(false);
+                        setConfirmingSignOut(true);
+                      }}
                     >
                       Sign Out
                     </button>
@@ -621,7 +623,7 @@ function Prototype() {
                 {sessions.length === 0 ? (
                   <p className="m-0 text-muted">No saved sessions yet.</p>
                 ) : (
-                  <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                  <ul className="m-0 flex list-none flex-col gap-3 p-0 pb-24">
                     {sessions.map((session) => (
                       <li key={session.id}>
                         <button
@@ -639,7 +641,12 @@ function Prototype() {
                     ))}
                   </ul>
                 )}
-                <PrimaryButton onClick={() => goTo('new')}>+ New Session</PrimaryButton>
+                <div
+                  className="fixed inset-x-0 bottom-0 z-10 bg-canvas px-5 pt-3"
+                  style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
+                >
+                  <PrimaryButton onClick={() => goTo('new')}>+ New Session</PrimaryButton>
+                </div>
               </>
             ) : null}
 
@@ -900,6 +907,45 @@ function Prototype() {
                 onClick={() => setRequireDeficitOpen(false)}
               >
                 OK
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {confirmingSignOut ? (
+        <div
+          className="absolute inset-0 z-[100] flex items-center justify-center bg-[rgba(4,5,8,0.72)] p-5 backdrop-blur-[2px]"
+          role="presentation"
+          onClick={() => setConfirmingSignOut(false)}
+        >
+          <div
+            className="flex w-full max-w-105 flex-col gap-5 rounded-lg border border-hairline bg-surface-raised p-5 shadow-[0_20px_60px_rgba(0,0,0,0.45)]"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="prototype-sign-out-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h3 id="prototype-sign-out-title" className="m-0 text-center text-[1.15rem] font-bold text-ink">
+              Sign out?
+            </h3>
+            <p className="m-0 text-center text-[0.95rem] leading-relaxed text-muted">
+              This returns you to the start screen.
+            </p>
+            <div className="flex justify-end gap-3">
+              <button
+                type="button"
+                className="min-h-11 rounded-md border border-hairline bg-transparent px-5 py-2.5 font-bold text-ink transition-colors hover:bg-surface"
+                onClick={() => setConfirmingSignOut(false)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="min-h-11 rounded-md border border-danger bg-danger px-5 py-2.5 font-bold text-ink transition-colors hover:bg-[#e14454]"
+                onClick={handleSignOut}
+              >
+                Sign Out
               </button>
             </div>
           </div>

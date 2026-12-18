@@ -193,6 +193,9 @@ function FieldSelect({
   options,
   disabled = false,
   error,
+  labelClassName = 'mb-1.5 block text-xs font-bold tracking-[0.08em] text-accent uppercase',
+  cardClassName = 'rounded-md border border-hairline bg-surface p-5',
+  emptyClassName = 'text-ink',
 }: {
   id: string;
   label: string;
@@ -202,15 +205,20 @@ function FieldSelect({
   options: { value: string; label: string }[];
   disabled?: boolean;
   error?: string | null;
+  labelClassName?: string;
+  cardClassName?: string;
+  emptyClassName?: string;
 }) {
   return (
-    <div className="rounded-md border border-hairline bg-surface p-5">
-      <label htmlFor={id} className="mb-1.5 block text-xs font-bold tracking-[0.08em] text-accent uppercase">
+    <div className={cardClassName}>
+      <label htmlFor={id} className={labelClassName}>
         {label}
       </label>
       <select
         id={id}
-        className="proto-select min-h-11 w-full cursor-pointer rounded-md border border-hairline bg-surface-raised py-2.5 pr-9 pl-3.5 font-semibold text-ink transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+        className={`proto-select min-h-11 w-full cursor-pointer rounded-md border border-hairline bg-surface-raised py-2.5 pr-9 pl-3.5 font-semibold transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
+          value ? 'text-ink' : emptyClassName
+        }`}
         value={value}
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
@@ -651,7 +659,7 @@ function Prototype() {
             ) : null}
 
             {page === 'new' ? (
-              <form className="flex flex-col gap-8" onSubmit={handleCreateSession}>
+              <form className="flex flex-col gap-3 pb-24" onSubmit={handleCreateSession}>
                 <p className="m-0 text-[0.95rem] text-muted">Select Car and Track</p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <FieldSelect
@@ -665,6 +673,9 @@ function Prototype() {
                     placeholder="Select a GT3 car…"
                     options={CARS.map((car) => ({ value: car.id, label: car.name }))}
                     error={carError}
+                    labelClassName="mb-1.5 block text-xs font-semibold tracking-wide text-neutral-400 uppercase"
+                    cardClassName="rounded-md border border-neutral-700 bg-surface p-5 shadow-sm"
+                    emptyClassName="text-neutral-300"
                   />
                   <FieldSelect
                     id="prototype-track"
@@ -677,9 +688,17 @@ function Prototype() {
                     placeholder="Select a track…"
                     options={TRACKS.map((track) => ({ value: track.id, label: track.name }))}
                     error={trackError}
+                    labelClassName="mb-1.5 block text-xs font-semibold tracking-wide text-neutral-400 uppercase"
+                    cardClassName="rounded-md border border-neutral-700 bg-surface p-5 shadow-sm"
+                    emptyClassName="text-neutral-300"
                   />
                 </div>
-                <PrimaryButton type="submit">Create Session</PrimaryButton>
+                <div
+                  className="fixed inset-x-0 bottom-0 z-10 bg-canvas px-5 pt-3"
+                  style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
+                >
+                  <PrimaryButton type="submit">Create Session</PrimaryButton>
+                </div>
               </form>
             ) : null}
 

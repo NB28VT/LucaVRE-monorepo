@@ -509,7 +509,7 @@ function Prototype() {
           <section className="flex min-h-0 flex-1 flex-col gap-8" aria-label={PAGE_TITLES[page]}>
             <div
               className={`relative flex flex-col ${
-                sessionStatus && activeSession ? '-mx-5 -mt-6 gap-2 border-b border-accent' : ''
+                sessionStatus && activeSession ? '-mx-5 -mt-6 gap-2 border-b border-hairline' : ''
               }`}
             >
             <div
@@ -540,7 +540,7 @@ function Prototype() {
               )}
 
               {sessionStatus ? (
-                <h2 className="m-0 flex flex-1 items-center justify-center gap-2 font-display text-xl font-bold tracking-wide text-cyan uppercase">
+                <h2 className="m-0 flex flex-1 items-center justify-center gap-2 font-display text-[1.6rem] leading-tight font-extrabold tracking-wide text-cyan uppercase">
                   <span className="h-2.5 w-2.5 shrink-0 animate-hub-pulse rounded-full bg-cyan" aria-hidden="true" />
                   {sessionStatus}
                 </h2>
@@ -602,18 +602,18 @@ function Prototype() {
             </div>
             {sessionStatus && activeSession ? (
               <>
-                <div className="h-px bg-accent" aria-hidden="true" />
+                <div className="h-px bg-hairline" aria-hidden="true" />
                 <div className="flex items-start gap-3 px-5 pb-2">
                   <div className="min-w-0 flex-1">
                     <span className="font-display text-xs font-bold tracking-[0.12em] text-muted uppercase">Car</span>
-                    <p className="font-display text-sm leading-tight font-bold tracking-tight text-ink wrap-break-word">
+                    <p className="font-display text-sm leading-tight font-extrabold tracking-tight text-ink wrap-break-word">
                       {activeSession.carName}
                     </p>
                   </div>
-                  <div className="w-px self-stretch bg-accent/40" aria-hidden="true" />
+                  <div className="w-px self-stretch bg-hairline" aria-hidden="true" />
                   <div className="min-w-0 flex-1">
                     <span className="font-display text-xs font-bold tracking-[0.12em] text-muted uppercase">Track</span>
-                    <p className="font-display text-sm leading-tight font-bold tracking-tight text-ink wrap-break-word">
+                    <p className="font-display text-sm leading-tight font-extrabold tracking-tight text-ink wrap-break-word">
                       {activeSession.trackName}
                     </p>
                   </div>
@@ -703,7 +703,7 @@ function Prototype() {
                 <div className="flex flex-col gap-3 rounded-md border border-hairline bg-surface p-5">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="m-0 text-2xl font-bold text-ink">Handling Deficits</h3>
-                    <span className="font-display text-xl font-bold tracking-wide text-muted uppercase">
+                    <span className="font-display text-xl font-bold tracking-wide text-accent">
                       {activeDeficits.length}/{MAX_DEFICITS}
                     </span>
                   </div>
@@ -721,14 +721,23 @@ function Prototype() {
                           <li key={deficit.id}>
                             <button
                               type="button"
-                              className="flex min-h-11 w-full flex-col items-start gap-1.5 rounded-md border border-hairline bg-surface-raised px-3.5 py-2.5 text-left transition-colors hover:border-lime"
+                              className="flex min-h-11 w-full flex-col items-start gap-1.5 rounded-md border border-hairline bg-surface-raised px-3.5 py-2.5 text-left transition-colors hover:border-accent"
                               onClick={() => openEditDeficit(deficit)}
                             >
-                              <span className="text-base font-semibold text-lime">Location: {locationLabel}</span>
+                              <span className="text-base font-semibold">
+                                <span className="text-muted">Location: </span>
+                                <span className="text-accent">{locationLabel}</span>
+                              </span>
                               {phaseLabel ? (
-                                <span className="text-base font-semibold text-violet">Phase: {phaseLabel}</span>
+                                <span className="text-base font-semibold">
+                                  <span className="text-muted">Phase: </span>
+                                  <span className="text-cyan">{phaseLabel}</span>
+                                </span>
                               ) : null}
-                              <span className="text-base font-semibold text-danger">Deficit: {symptomLabel}</span>
+                              <span className="text-base font-semibold">
+                                <span className="text-muted">Deficit: </span>
+                                <span className="font-bold text-ink">{symptomLabel}</span>
+                              </span>
                             </button>
                           </li>
                         );
@@ -738,7 +747,7 @@ function Prototype() {
 
                   <button
                     type="button"
-                    className="mt-8 min-h-11 w-full rounded-md border border-accent bg-transparent px-4.5 py-2.5 text-[0.95rem] font-bold text-accent transition-colors hover:bg-accent/8 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-8 min-h-11 w-full rounded-md border border-accent bg-accent/[0.08] px-4.5 py-2.5 text-[0.95rem] font-bold text-accent transition-colors hover:border-accent hover:bg-accent/[0.08] disabled:cursor-not-allowed disabled:opacity-50"
                     onClick={openAddDeficit}
                     disabled={atDeficitCap}
                   >
@@ -807,13 +816,13 @@ function Prototype() {
             aria-labelledby="prototype-deficit-title"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="relative pt-12">
-              <h3 id="prototype-deficit-title" className="m-0 w-full text-center text-[1.15rem] font-bold text-ink">
+            <div className="flex flex-row items-center justify-between gap-2">
+              <h3 id="prototype-deficit-title" className="m-0 min-w-0 text-[1.15rem] font-bold text-ink">
                 Handling Deficit
               </h3>
               <button
                 type="button"
-                className="absolute top-0 right-0 inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-transparent p-0 text-muted transition-colors hover:border-danger hover:text-danger"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-transparent p-0 text-muted transition-colors hover:border-danger hover:text-danger"
                 aria-label="Close"
                 onClick={() => setIsAddOpen(false)}
               >
@@ -980,23 +989,23 @@ function Prototype() {
             aria-labelledby="prototype-delete-title"
             onClick={(event) => event.stopPropagation()}
           >
-            <h3 id="prototype-delete-title" className="m-0 text-center text-[1.15rem] font-bold text-ink">
+            <h3 id="prototype-delete-title" className="m-0 text-center text-[1.495rem] font-bold text-ink">
               Delete handling deficit?
             </h3>
             <p className="m-0 text-center text-[0.95rem] leading-relaxed text-muted">
               This removes it from the current session.
             </p>
-            <div className="flex justify-end gap-3">
+            <div className="flex w-full flex-col gap-3">
               <button
                 type="button"
-                className="min-h-11 rounded-md border border-hairline bg-transparent px-5 py-2.5 font-bold text-ink transition-colors hover:bg-surface"
+                className="min-h-11 w-full rounded-md border border-hairline bg-transparent px-5 py-2.5 font-bold text-ink transition-colors hover:bg-surface"
                 onClick={() => setDeletingDeficitId(null)}
               >
                 Cancel
               </button>
               <button
                 type="button"
-                className="min-h-11 rounded-md border border-danger bg-danger px-5 py-2.5 font-bold text-ink transition-colors hover:bg-[#e14454]"
+                className="min-h-11 w-full rounded-md border border-danger bg-danger px-5 py-2.5 font-bold text-ink transition-colors hover:bg-[#e14454]"
                 onClick={confirmDeleteDeficit}
               >
                 Delete

@@ -721,22 +721,22 @@ function Prototype() {
                           <li key={deficit.id}>
                             <button
                               type="button"
-                              className="flex min-h-11 w-full flex-col items-start gap-1.5 rounded-md border border-hairline bg-surface-raised px-3.5 py-2.5 text-left transition-colors hover:border-lime"
+                              className="flex min-h-11 w-full flex-col items-start gap-1.5 rounded-md border border-hairline bg-surface-raised px-3.5 py-2.5 text-left transition-colors hover:border-accent"
                               onClick={() => openEditDeficit(deficit)}
                             >
                               <span className="text-base font-semibold">
                                 <span className="text-muted">Location: </span>
-                                <span className="text-lime">{locationLabel}</span>
+                                <span className="text-accent">{locationLabel}</span>
                               </span>
                               {phaseLabel ? (
                                 <span className="text-base font-semibold">
                                   <span className="text-muted">Phase: </span>
-                                  <span className="text-violet">{phaseLabel}</span>
+                                  <span className="text-cyan">{phaseLabel}</span>
                                 </span>
                               ) : null}
                               <span className="text-base font-semibold">
                                 <span className="text-muted">Deficit: </span>
-                                <span className="text-danger">{symptomLabel}</span>
+                                <span className="font-bold text-ink">{symptomLabel}</span>
                               </span>
                             </button>
                           </li>
@@ -747,7 +747,7 @@ function Prototype() {
 
                   <button
                     type="button"
-                    className="mt-8 min-h-11 w-full rounded-md border border-dashed border-hairline bg-transparent px-4.5 py-2.5 text-[0.95rem] font-bold text-ink transition-colors hover:border-muted hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-8 min-h-11 w-full rounded-md border border-accent bg-accent/[0.08] px-4.5 py-2.5 text-[0.95rem] font-bold text-accent transition-colors hover:border-accent hover:bg-accent/[0.08] disabled:cursor-not-allowed disabled:opacity-50"
                     onClick={openAddDeficit}
                     disabled={atDeficitCap}
                   >
@@ -816,13 +816,13 @@ function Prototype() {
             aria-labelledby="prototype-deficit-title"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="relative pt-12">
-              <h3 id="prototype-deficit-title" className="m-0 w-full text-center text-[1.15rem] font-bold text-ink">
+            <div className="flex flex-row items-center justify-between gap-2">
+              <h3 id="prototype-deficit-title" className="m-0 min-w-0 text-[1.15rem] font-bold text-ink">
                 Handling Deficit
               </h3>
               <button
                 type="button"
-                className="absolute top-0 right-0 inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-transparent p-0 text-muted transition-colors hover:border-danger hover:text-danger"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-transparent p-0 text-muted transition-colors hover:border-danger hover:text-danger"
                 aria-label="Close"
                 onClick={() => setIsAddOpen(false)}
               >

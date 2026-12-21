@@ -989,23 +989,23 @@ function Prototype() {
             aria-labelledby="prototype-delete-title"
             onClick={(event) => event.stopPropagation()}
           >
-            <h3 id="prototype-delete-title" className="m-0 text-center text-[1.15rem] font-bold text-ink">
+            <h3 id="prototype-delete-title" className="m-0 text-center text-[1.495rem] font-bold text-ink">
               Delete handling deficit?
             </h3>
             <p className="m-0 text-center text-[0.95rem] leading-relaxed text-muted">
               This removes it from the current session.
             </p>
-            <div className="flex justify-end gap-3">
+            <div className="flex w-full flex-col gap-3">
               <button
                 type="button"
-                className="min-h-11 rounded-md border border-hairline bg-transparent px-5 py-2.5 font-bold text-ink transition-colors hover:bg-surface"
+                className="min-h-11 w-full rounded-md border border-hairline bg-transparent px-5 py-2.5 font-bold text-ink transition-colors hover:bg-surface"
                 onClick={() => setDeletingDeficitId(null)}
               >
                 Cancel
               </button>
               <button
                 type="button"
-                className="min-h-11 rounded-md border border-danger bg-danger px-5 py-2.5 font-bold text-ink transition-colors hover:bg-[#e14454]"
+                className="min-h-11 w-full rounded-md border border-danger bg-danger px-5 py-2.5 font-bold text-ink transition-colors hover:bg-[#e14454]"
                 onClick={confirmDeleteDeficit}
               >
                 Delete

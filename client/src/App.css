@@ -441,11 +441,12 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
 }
 
 .handling-characteristics-title {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 700;
 }
 
@@ -678,7 +679,7 @@ button {
 }
 
 .modal-actions .submit-button {
-  width: auto;
+  width: 100%;
   padding-left: var(--spacing-lg);
   padding-right: var(--spacing-lg);
 }
@@ -824,7 +825,7 @@ button {
 
 .hub-readout-label {
   font-family: var(--font-family-display);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -833,7 +834,7 @@ button {
 
 .hub-readout-value {
   font-family: var(--font-family-display);
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.25;

@@ -509,7 +509,7 @@ function Prototype() {
           <section className="flex min-h-0 flex-1 flex-col gap-8" aria-label={PAGE_TITLES[page]}>
             <div
               className={`relative flex flex-col ${
-                sessionStatus && activeSession ? '-mx-5 -mt-6 gap-2 border-b border-accent' : ''
+                sessionStatus && activeSession ? '-mx-5 -mt-6 gap-2 border-b border-hairline' : ''
               }`}
             >
             <div
@@ -540,7 +540,7 @@ function Prototype() {
               )}
 
               {sessionStatus ? (
-                <h2 className="m-0 flex flex-1 items-center justify-center gap-2 font-display text-xl font-bold tracking-wide text-cyan uppercase">
+                <h2 className="m-0 flex flex-1 items-center justify-center gap-2 font-display text-[1.6rem] leading-tight font-extrabold tracking-wide text-cyan uppercase">
                   <span className="h-2.5 w-2.5 shrink-0 animate-hub-pulse rounded-full bg-cyan" aria-hidden="true" />
                   {sessionStatus}
                 </h2>
@@ -602,18 +602,18 @@ function Prototype() {
             </div>
             {sessionStatus && activeSession ? (
               <>
-                <div className="h-px bg-accent" aria-hidden="true" />
+                <div className="h-px bg-hairline" aria-hidden="true" />
                 <div className="flex items-start gap-3 px-5 pb-2">
                   <div className="min-w-0 flex-1">
                     <span className="font-display text-xs font-bold tracking-[0.12em] text-muted uppercase">Car</span>
-                    <p className="font-display text-sm leading-tight font-bold tracking-tight text-ink wrap-break-word">
+                    <p className="font-display text-sm leading-tight font-extrabold tracking-tight text-ink wrap-break-word">
                       {activeSession.carName}
                     </p>
                   </div>
-                  <div className="w-px self-stretch bg-accent/40" aria-hidden="true" />
+                  <div className="w-px self-stretch bg-hairline" aria-hidden="true" />
                   <div className="min-w-0 flex-1">
                     <span className="font-display text-xs font-bold tracking-[0.12em] text-muted uppercase">Track</span>
-                    <p className="font-display text-sm leading-tight font-bold tracking-tight text-ink wrap-break-word">
+                    <p className="font-display text-sm leading-tight font-extrabold tracking-tight text-ink wrap-break-word">
                       {activeSession.trackName}
                     </p>
                   </div>
@@ -703,7 +703,7 @@ function Prototype() {
                 <div className="flex flex-col gap-3 rounded-md border border-hairline bg-surface p-5">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="m-0 text-2xl font-bold text-ink">Handling Deficits</h3>
-                    <span className="font-display text-xl font-bold tracking-wide text-muted uppercase">
+                    <span className="font-display text-xl font-bold tracking-wide text-accent">
                       {activeDeficits.length}/{MAX_DEFICITS}
                     </span>
                   </div>
@@ -724,11 +724,20 @@ function Prototype() {
                               className="flex min-h-11 w-full flex-col items-start gap-1.5 rounded-md border border-hairline bg-surface-raised px-3.5 py-2.5 text-left transition-colors hover:border-lime"
                               onClick={() => openEditDeficit(deficit)}
                             >
-                              <span className="text-base font-semibold text-lime">Location: {locationLabel}</span>
+                              <span className="text-base font-semibold">
+                                <span className="text-muted">Location: </span>
+                                <span className="text-lime">{locationLabel}</span>
+                              </span>
                               {phaseLabel ? (
-                                <span className="text-base font-semibold text-violet">Phase: {phaseLabel}</span>
+                                <span className="text-base font-semibold">
+                                  <span className="text-muted">Phase: </span>
+                                  <span className="text-violet">{phaseLabel}</span>
+                                </span>
                               ) : null}
-                              <span className="text-base font-semibold text-danger">Deficit: {symptomLabel}</span>
+                              <span className="text-base font-semibold">
+                                <span className="text-muted">Deficit: </span>
+                                <span className="text-danger">{symptomLabel}</span>
+                              </span>
                             </button>
                           </li>
                         );
@@ -738,7 +747,7 @@ function Prototype() {
 
                   <button
                     type="button"
-                    className="mt-8 min-h-11 w-full rounded-md border border-accent bg-transparent px-4.5 py-2.5 text-[0.95rem] font-bold text-accent transition-colors hover:bg-accent/8 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-8 min-h-11 w-full rounded-md border border-dashed border-hairline bg-transparent px-4.5 py-2.5 text-[0.95rem] font-bold text-ink transition-colors hover:border-muted hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-50"
                     onClick={openAddDeficit}
                     disabled={atDeficitCap}
                   >

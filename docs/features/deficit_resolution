@@ -1,0 +1,131 @@
+Make the following changes, you are free to commit each once the tests have passed. If a test fails, pause before proceeding.
+
+---
+
+**Step 1 — Backend: add `resolution_status` to `HandlingDeficit`**
+- `LucaVRE-api/db/migrate/<timestamp>_add_resolution_status_to_handling_deficits.rb`: add `resolution_status:string, null: false, default: 'open'`.
+- `app/models/handling_deficit.rb`: `validates :resolution_status, inclusion: { in: %w[open resolved] }`.
+- `spec/factories/handling_deficits.rb`: default `resolution_status { 'open' }`, add a `resolved` trait.
+- `spec/models/handling_deficit_spec.rb`: validation coverage for the new column.
+- Run: `RAILS_ENV=test bundle exec rails db:migrate` then `bundle exec rspec spec/models/handling_deficit_spec.rb`.
+
+```bash
+git add db/migrate/*_add_resolution_status_to_handling_deficits.rb db/schema.rb app/models/handling_deficit.rb spec/factories/handling_deficits.rb spec/models/handling_deficit_spec.rb
+git commit -m "$(cat <<'EOF'
+Add resolution_status to HandlingDeficit
+
+Give each deficit an open/resolved state so a session can track whether a recommendation fixed the problem.
+EOF
+)"
+```
+
+---
+
+**Step 2 — Backend: expose and update `resolution_status` via the API**
+- `app/serializers/handling_deficit_serializer.rb`: add `resolution_status` to `attributes`.
+- `app/controllers/api/v1/handling_deficits_controller.rb`: permit `:resolution_status` in `handling_deficit_params`.
+- `spec/requests/api/v1/handling_deficits_spec.rb`: request spec for `PATCH` with only `resolution_status` changed.
+- `spec/serializers/...` (if one exists for this serializer): assert the new attribute.
+- Run: `bundle exec rspec spec/requests/api/v1/handling_deficits_spec.rb`.
+
+```bash
+git add app/serializers/handling_deficit_serializer.rb app/controllers/api/v1/handling_deficits_controller.rb spec/requests/api/v1/handling_deficits_spec.rb
+git commit -m "$(cat <<'EOF'
+Allow handling deficits to report resolution status over the API
+
+The client needs to flag a deficit resolved or still-an-issue after the user tests recommendations in-game.
+EOF
+)"
+```
+
+---
+
+**Step 3 — Backend: exclude resolved deficits from diagnostic prompts**
+- Wherever `DiagnosticService` pulls deficits for the submission (e.g. `working_session.handling_deficits`), scope to `resolution_status: 'open'`.
+- Confirm `app/serializers/prompt_serializers/handling_deficit_xml_serializer.rb` / `_handling_deficit_dictionary.xml.erb` don't leak `resolution_status` into the XML sent to Claude.
+- Update/add specs for `DiagnosticService` confirming resolved deficits are omitted from the submission.
+- Run: `bundle exec rspec spec/services/diagnostic_service_spec.rb` (or wherever that spec lives).
+
+```bash
+git add app/services/diagnostic_service.rb spec/services/diagnostic_service_spec.rb
+git commit -m "$(cat <<'EOF'
+Exclude resolved handling deficits from diagnostic submissions
+
+A fresh Diagnose call should only ask Claude about problems the user hasn't already confirmed fixed.
+EOF
+)"
+```
+
+---
+
+**Step 4 — Frontend: plumb `resolutionStatus` through types, hooks, and app state**
+- `client/src/types/handlingCharacteristic.ts`: add `ResolutionStatus` type and `resolutionStatus` field on `HandlingCharacteristic`.
+- `client/src/hooks/useUpdateHandlingDeficit.ts`: accept/send/map `resolutionStatus`.
+- `client/src/hooks/useCreateHandlingDeficit.ts`: default new deficits to `'open'`.
+- `client/src/App.tsx`: in `handleSubmitDiagnosis`, snapshot the characteristics submitted with that diagnostic into new state (e.g. `submittedCharacteristics`) for `ResultsPage` to render.
+- No new Playwright test here (no visible behavior change yet) — just run existing `npx playwright test` to confirm nothing broke.
+
+```bash
+git add client/src/types/handlingCharacteristic.ts client/src/hooks/useUpdateHandlingDeficit.ts client/src/hooks/useCreateHandlingDeficit.ts client/src/App.tsx
+git commit -m "$(cat <<'EOF'
+Plumb handling deficit resolution status through client state
+
+Lay the groundwork for flagging deficits resolved or still-an-issue from the results page.
+EOF
+)"
+```
+
+---
+
+**Step 5 — Frontend: add resolve/still-an-issue controls to `ResultsPage`**
+- Write the Playwright test first: user reaches results, taps `Fixed it` / `Still an issue` on a listed deficit, sees it reflected, then taps `Back to Session`.
+- Confirm it fails, then implement:
+  - `client/src/pages/ResultsPage.tsx`: render `submittedCharacteristics` with the two action buttons calling `useUpdateHandlingDeficit`; replace the sole `Work on Another Session` button with a primary `Back to Session` (→ `onBack`) and keep `Work on Another Session` as a secondary action.
+  - `client/src/App.tsx`: ensure `onBack` for `ResultsPage` still routes to `'session'` via `handleReturnToSession`.
+- Run: `cd client && npx playwright test --config=playwright.config.ts`.
+
+```bash
+git add client/src/pages/ResultsPage.tsx client/src/App.tsx tests/
+git commit -m "$(cat <<'EOF'
+Let users flag recommendations resolved or still an issue
+
+Close the loop so testing a setup in-game feeds back into the session instead of dead-ending at Done.
+EOF
+)"
+```
+
+---
+
+**Step 6 — Frontend: hide resolved deficits on `CurrentSessionPage`**
+- Write the Playwright test first: a deficit marked resolved no longer appears in the active handling characteristics list (or appears in a collapsed "Resolved" section).
+- Implement in `client/src/pages/CurrentSessionPage.tsx`: filter/group by `resolutionStatus`.
+- Run: `cd client && npx playwright test --config=playwright.config.ts`.
+
+```bash
+git add client/src/pages/CurrentSessionPage.tsx tests/
+git commit -m "$(cat <<'EOF'
+Hide resolved handling deficits from the active session list
+
+Keep the session focused on open problems once the user confirms a recommendation worked.
+EOF
+)"
+```
+
+---
+
+**Step 7 — Docs: log the deferred full-history feature**
+- `docs/planning_roadmap.md`: add an entry for diagnostic-history/diffing (Option 3), pointing at a future `docs/features/diagnostic_history.md` spec.
+
+```bash
+git add docs/planning_roadmap.md
+git commit -m "$(cat <<'EOF'
+Note deferred diagnostic history view in the roadmap
+
+Resolution flagging ships now; a full before/after diagnostic log view stays a separate future feature.
+EOF
+)"
+```
+
+---
+
+Let me know when you're ready to commit — I'll hold these as proposed messages until you say go, per the repo's commit guidelines.

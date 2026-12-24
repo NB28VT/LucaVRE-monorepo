@@ -329,7 +329,7 @@ function Prototype() {
       : page === 'loading'
         ? 'Diagnosing'
         : page === 'recommendations'
-          ? 'Session Active'
+          ? 'Current Session'
           : null;
 
   function handleCreateSession(event: FormEvent<HTMLFormElement>): void {
@@ -703,7 +703,7 @@ function Prototype() {
                 <div className="flex flex-col gap-3 rounded-md border border-hairline bg-surface p-5">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="m-0 text-2xl font-bold text-ink">Handling Deficits</h3>
-                    <span className="font-display text-xl font-bold tracking-wide text-accent">
+                    <span className="rounded-full border border-accent/40 bg-accent/12 px-2.5 py-0.5 font-display text-xs font-bold tracking-wide whitespace-nowrap text-accent">
                       {activeDeficits.length}/{MAX_DEFICITS}
                     </span>
                   </div>
@@ -770,30 +770,36 @@ function Prototype() {
               <>
                 <div className="rounded-md border border-hairline bg-surface p-5">
                   <div className="mb-3 flex items-center justify-between gap-3 border-b border-hairline pb-3">
-                    <span className="font-display text-sm font-bold tracking-[0.12em] text-muted uppercase">
+                    <h3 className="m-0 text-2xl font-bold text-ink">
                       Priority Adjustments
-                    </span>
-                    <span className="rounded-full border border-cyan/35 bg-cyan/12 px-2.5 py-0.5 font-display text-xs font-bold tracking-wide whitespace-nowrap text-cyan">
+                    </h3>
+                    <span className="rounded-full border border-accent/40 bg-accent/12 px-2.5 py-0.5 font-display text-xs font-bold tracking-wide whitespace-nowrap text-accent">
                       {MOCK_RECOMMENDATIONS.length} Items
                     </span>
                   </div>
                   <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                    {MOCK_RECOMMENDATIONS.map((recommendation, index) => (
-                      <li
-                        key={recommendation.id}
-                        className="flex items-start gap-3.5 rounded-md border border-transparent px-2.5 py-2.5 transition-colors hover:border-hairline hover:bg-surface-raised"
-                      >
-                        <span
-                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-accent/40 bg-accent/12 font-display text-sm font-bold text-accent"
-                          aria-hidden="true"
+                    {MOCK_RECOMMENDATIONS.map((recommendation, index) => {
+                      const isDecrease = recommendation.value.trim().startsWith('-');
+                      return (
+                        <li
+                          key={recommendation.id}
+                          className="flex items-start gap-3.5 rounded-md px-2.5 py-2.5"
                         >
-                          {String(index + 1).padStart(2, '0')}
-                        </span>
-                        <span className="flex-1 pt-0.5 text-base leading-snug text-ink">
-                          {recommendation.label} {recommendation.value}
-                        </span>
-                      </li>
-                    ))}
+                          <span
+                            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-accent/40 bg-accent/12 font-display text-sm font-bold text-accent"
+                            aria-hidden="true"
+                          >
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          <span className="flex-1 pt-0.5 text-base leading-snug text-ink">
+                            {recommendation.label}{' '}
+                            <span className={`font-bold ${isDecrease ? 'text-muted' : 'text-cyan'}`}>
+                              {recommendation.value}
+                            </span>
+                          </span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
                 <PrimaryButton onClick={() => goTo('sessions')}>Done</PrimaryButton>

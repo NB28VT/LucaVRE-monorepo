@@ -329,7 +329,7 @@ function Prototype() {
       : page === 'loading'
         ? 'Diagnosing'
         : page === 'recommendations'
-          ? 'Session Active'
+          ? 'Current Session'
           : null;
 
   function handleCreateSession(event: FormEvent<HTMLFormElement>): void {
@@ -703,7 +703,7 @@ function Prototype() {
                 <div className="flex flex-col gap-3 rounded-md border border-hairline bg-surface p-5">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="m-0 text-2xl font-bold text-ink">Handling Deficits</h3>
-                    <span className="font-display text-xl font-bold tracking-wide text-accent">
+                    <span className="rounded-full border border-accent/40 bg-accent/12 px-2.5 py-0.5 font-display text-xs font-bold tracking-wide whitespace-nowrap text-accent">
                       {activeDeficits.length}/{MAX_DEFICITS}
                     </span>
                   </div>
@@ -770,10 +770,10 @@ function Prototype() {
               <>
                 <div className="rounded-md border border-hairline bg-surface p-5">
                   <div className="mb-3 flex items-center justify-between gap-3 border-b border-hairline pb-3">
-                    <span className="font-display text-sm font-bold tracking-[0.12em] text-muted uppercase">
+                    <h3 className="m-0 text-2xl font-bold text-ink">
                       Priority Adjustments
-                    </span>
-                    <span className="rounded-full border border-cyan/35 bg-cyan/12 px-2.5 py-0.5 font-display text-xs font-bold tracking-wide whitespace-nowrap text-cyan">
+                    </h3>
+                    <span className="rounded-full border border-accent/40 bg-accent/12 px-2.5 py-0.5 font-display text-xs font-bold tracking-wide whitespace-nowrap text-accent">
                       {MOCK_RECOMMENDATIONS.length} Items
                     </span>
                   </div>

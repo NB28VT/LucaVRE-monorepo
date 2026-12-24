@@ -778,22 +778,28 @@ function Prototype() {
                     </span>
                   </div>
                   <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                    {MOCK_RECOMMENDATIONS.map((recommendation, index) => (
-                      <li
-                        key={recommendation.id}
-                        className="flex items-start gap-3.5 rounded-md border border-transparent px-2.5 py-2.5 transition-colors hover:border-hairline hover:bg-surface-raised"
-                      >
-                        <span
-                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-accent/40 bg-accent/12 font-display text-sm font-bold text-accent"
-                          aria-hidden="true"
+                    {MOCK_RECOMMENDATIONS.map((recommendation, index) => {
+                      const isDecrease = recommendation.value.trim().startsWith('-');
+                      return (
+                        <li
+                          key={recommendation.id}
+                          className="flex items-start gap-3.5 rounded-md px-2.5 py-2.5"
                         >
-                          {String(index + 1).padStart(2, '0')}
-                        </span>
-                        <span className="flex-1 pt-0.5 text-base leading-snug text-ink">
-                          {recommendation.label} {recommendation.value}
-                        </span>
-                      </li>
-                    ))}
+                          <span
+                            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-accent/40 bg-accent/12 font-display text-sm font-bold text-accent"
+                            aria-hidden="true"
+                          >
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          <span className="flex-1 pt-0.5 text-base leading-snug text-ink">
+                            {recommendation.label}{' '}
+                            <span className={`font-bold ${isDecrease ? 'text-muted' : 'text-cyan'}`}>
+                              {recommendation.value}
+                            </span>
+                          </span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
                 <PrimaryButton onClick={() => goTo('sessions')}>Done</PrimaryButton>
